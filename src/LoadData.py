@@ -9,6 +9,7 @@ def LoadDataSet(
     DataDir:  str = "data"
 ) -> Tuple[np.ndarray, Optional[np.ndarray], Optional[np.ndarray]]:
 
+    # just to save time when typing in the file pathname
     DataPath = Path(DataDir) / f"{Name}.mat"
     if not DataPath.exists():
         raise FileNotFoundError(f"Dataset file not found: {DataPath}")
