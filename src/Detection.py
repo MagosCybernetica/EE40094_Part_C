@@ -1,4 +1,3 @@
-from typing import Tuple
 import numpy as np
 from scipy.signal import butter, filtfilt
 
@@ -83,4 +82,12 @@ def SpikeDetection(
 
     return np.asarray(Indices, dtype = int)
 
+def ThresholdEstimateMAD(
+    Envelope: np.ndarray,
+    k: float = 6.0,
+):
 
+    Median = np.median(Envelope)
+    MAD = np.median(np.abs(Envelope - Median))
+    SigmaEstimate = MAD / 0.6745
+    return Median + k * SigmaEstimate
