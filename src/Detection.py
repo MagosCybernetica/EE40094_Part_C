@@ -22,7 +22,7 @@ def BandpassFilter(
 def Envelope(
     Signal: np.ndarray,
     Frequency: float,
-    WindowSmooth: float = 0.5, #in ms
+    WindowSmooth: float = 0.2, #in ms # not the same as the onme in notebook but i guess the dat we wre giving is just relaly clean, 0.0 might make it lose its  mind
 ):
 
     Rectified = np.abs(Signal)
@@ -54,7 +54,7 @@ def SpikeDetection(
     Envelope: np.ndarray,
     Frequency: float,
     Threshold: float | None = None,
-    RefractoryPeriod: float = 1.0,
+    RefractoryPeriod: float = 3.0,
     SearchRadius: int = 5,
 ):
 
@@ -84,7 +84,7 @@ def SpikeDetection(
 
 def ThresholdEstimateMAD(
     Envelope: np.ndarray,
-    k: float = 6.0,
+    k: float = 7.0,
 ):
 
     Median = np.median(Envelope)
