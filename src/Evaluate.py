@@ -48,7 +48,7 @@ def EvaluateDetection(
 
     if (TruePositive + FalseNegative) > 0:
         Recall = TruePositive / ( TruePositive + FalseNegative)
-    else: Precision = 0.0
+    else: Recall = 0.0
 
     if  (Precision + Recall) > 0:
         F1 = 2 * Precision *Recall / (Precision + Recall)

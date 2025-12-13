@@ -7,10 +7,11 @@ def ExtractSpikeWaveforms(
     PostSamples: int,
 ):
 
-    WindowLength = PreSamples + PostSamples
     Waveforms = []
+    # Kept stores indices of spikes where a full window could be extracted
+    Kept = []
 
-    for idx in SpikeIndex:
+    for i, idx in enumerate(SpikeIndex):
         
         Start = idx - PreSamples
         End = idx + PostSamples
@@ -19,8 +20,9 @@ def ExtractSpikeWaveforms(
             continue
 
         Waveforms.append(Signal[Start : End])
+        Kept.append(i)
 
-    return np.asarray(Waveforms)
+    return np.asarray(Waveforms), np.asarray(Kept)
 
 def NormaliseWaveforms(
     Waveforms: np.ndarray,
